@@ -1,3 +1,4 @@
+%%writefile app.py
 from pathlib import Path
 import streamlit as st
 import pandas as pd
@@ -75,7 +76,7 @@ st.caption("Color guide across all charts: **Blue** = Store 1 Action (Recommende
 st.divider()
 
 # ---------------------------------------------------------
-# CHART 1: Total July Rentals
+# CHART 1: Total July Rentals (Zoomed: 150 to 270)
 # ---------------------------------------------------------
 st.subheader("1. Where was rental demand highest?")
 fig1 = go.Figure(go.Bar(
@@ -91,13 +92,14 @@ fig1.update_layout(
     title="Store 1 Action Led Total July Demand with 252 Rentals (+17 Ahead of Store 1 Family)",
     yaxis_title="Total July Rentals (Checkouts)",
     xaxis_title="",
-    yaxis=dict(range=[0, 290]),
+    yaxis=dict(range=[150, 270]),
     height=420
 )
 st.plotly_chart(fig1, use_container_width=True)
+st.caption("Note: Y-axis zoomed to 150–270 to highlight differences across shelves.")
 
 # ---------------------------------------------------------
-# CHART 2: Rentals per Stocked Copy
+# CHART 2: Rentals per Stocked Copy (Zoomed: 1.35 to 1.53)
 # ---------------------------------------------------------
 st.subheader("2. Which shelves worked hardest?")
 fig2 = go.Figure(go.Bar(
@@ -113,13 +115,14 @@ fig2.update_layout(
     title="Store 1 Family (1.497) and Store 1 Action (1.491) Virtually Tied in Rentals per Stocked Copy",
     yaxis_title="Rentals per Stocked Copy",
     xaxis_title="",
-    yaxis=dict(range=[0, 1.75]),
+    yaxis=dict(range=[1.35, 1.53]),
     height=420
 )
 st.plotly_chart(fig2, use_container_width=True)
+st.caption("Note: Y-axis zoomed to 1.35–1.53 to make small per-copy differences visible.")
 
 # ---------------------------------------------------------
-# CHART 3: Distinct Customers
+# CHART 3: Distinct Customers (Zoomed: 140 to 225)
 # ---------------------------------------------------------
 st.subheader("3. How broad was the customer base?")
 fig3 = go.Figure(go.Bar(
@@ -135,10 +138,11 @@ fig3.update_layout(
     title="Store 1 Action Reached the Broadest Audience with 209 Distinct Customers",
     yaxis_title="Distinct Customers",
     xaxis_title="",
-    yaxis=dict(range=[0, 240]),
+    yaxis=dict(range=[140, 225]),
     height=420
 )
 st.plotly_chart(fig3, use_container_width=True)
+st.caption("Note: Y-axis zoomed to 140–225 to highlight differences in audience reach.")
 
 # ---------------------------------------------------------
 # CHART 4: Top 3 Films vs. Remaining Films (Finalists Only)
@@ -203,7 +207,7 @@ st.markdown(f"**{RECOMMENDED} Top 3 Films:** {top3_labels[0]}")
 st.markdown(f"**{ALTERNATIVE} Top 3 Films:** {top3_labels[1]}")
 
 # ---------------------------------------------------------
-# CHART 5: Interactive Challenge Test (Exclude #1 Film)
+# CHART 5: Interactive Challenge Test (Fixed Zoom: 1.45 to 1.515)
 # ---------------------------------------------------------
 st.subheader("5. Does your recommendation survive a challenge?")
 
@@ -264,12 +268,12 @@ fig5.update_layout(
     title=chart5_title,
     yaxis_title="Rentals per Stocked Copy",
     xaxis_title="",
-    yaxis=dict(range=[0, 1.75]),
+    yaxis=dict(range=[1.45, 1.515]),
     height=400
 )
 st.plotly_chart(fig5, use_container_width=True)
 
-st.caption("Top film removed when excluded — " + " | ".join(excluded_notes))
+st.caption("Note: Y-axis fixed at 1.45–1.515 across both toggle settings | Top film removed when excluded — " + " | ".join(excluded_notes))
 
 if mode == "Exclude #1 Film from Each Finalist":
     st.info(
